@@ -1,0 +1,526 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>My Finances</title>
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22My%20Finances%22%2C%22short_name%22%3A%22Finances%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%234f46e5%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252240%2522%2520fill%253D%2522%25234f46e5%2522%252F%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522130%2522%2520font-size%253D%252290%2522%2520text-anchor%253D%2522middle%2522%253E%25F0%259F%2592%25B0%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8fafc; color:#1e293b; padding-bottom:env(safe-area-inset-bottom); }
+  .wrap { max-width:560px; margin:0 auto; padding:16px 16px 90px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  h1 { font-size:22px; color:#0f172a; }
+  .sub { font-size:11px; color:#94a3b8; }
+  .cur-toggle { padding:8px 12px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; font-weight:700; font-size:14px; cursor:pointer; }
+  .card { background:#fff; border:1px solid #f1f5f9; border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  .stat .lbl { font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+  .stat .val { font-size:20px; font-weight:800; }
+  .green{color:#059669}.rose{color:#f43f5e}.indigo{color:#4f46e5}.amber{color:#d97706}
+  .ctitle { font-size:13px; font-weight:600; color:#64748b; margin-bottom:10px; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; }
+  .legend div { display:flex; align-items:center; gap:6px; width:100%; }
+  .dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .legend .amt { margin-left:auto; font-weight:700; }
+  label { font-size:12px; font-weight:600; color:#64748b; display:block; margin-bottom:5px; }
+  input { width:100%; padding:10px 12px; border:1px solid #e2e8f0; border-radius:12px; font-size:14px; outline:none; }
+  input:focus { border-color:#818cf8; }
+  input.amount { font-size:24px; font-weight:800; }
+  .row { display:flex; gap:8px; margin-bottom:14px; }
+  .seg { display:flex; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; }
+  .seg button { padding:0 14px; border:none; background:#fff; font-weight:700; font-size:14px; color:#64748b; cursor:pointer; }
+  .seg button.on { background:#4f46e5; color:#fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .chip { padding:7px 13px; border:none; border-radius:999px; background:#f1f5f9; color:#475569; font-size:13px; font-weight:500; cursor:pointer; }
+  .chip.on { background:#4f46e5; color:#fff; }
+  .typetog { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+  .typetog button { padding:11px; border:none; border-radius:12px; font-weight:700; font-size:14px; background:#f1f5f9; color:#64748b; cursor:pointer; }
+  .typetog button.exp.on { background:#f43f5e; color:#fff; }
+  .typetog button.inc.on { background:#10b981; color:#fff; }
+  .btn { width:100%; padding:13px; border:none; border-radius:12px; background:#4f46e5; color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+  .btn:active { background:#4338ca; }
+  .cb { display:flex; align-items:center; gap:8px; font-size:14px; color:#475569; margin-bottom:16px; cursor:pointer; }
+  .cb input { width:18px; height:18px; accent-color:#4f46e5; }
+  .tx { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid #f8fafc; }
+  .tx .ic { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; }
+  .tx .ic.in { background:#ecfdf5; } .tx .ic.out { background:#fff1f2; }
+  .tx .mid { flex:1; min-width:0; }
+  .tx .mid .t { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tx .mid .t span { color:#94a3b8; font-weight:400; }
+  .tx .mid .d { font-size:11px; color:#94a3b8; }
+  .tx .amt { font-size:14px; font-weight:700; }
+  .tx .del { background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:16px; padding:4px; }
+  .scroll { max-height:380px; overflow-y:auto; }
+  .empty { text-align:center; color:#94a3b8; font-size:14px; padding:24px 0; }
+  .pbar { height:10px; background:#f1f5f9; border-radius:999px; overflow:hidden; margin:6px 0 12px; }
+  .pbar i { display:block; height:100%; background:linear-gradient(90deg,#6366f1,#8b5cf6); border-radius:999px; }
+  .goalhead { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+  .goalhead .nm { font-weight:700; font-size:15px; }
+  .goalhead .kd { font-size:11px; color:#94a3b8; text-transform:capitalize; }
+  .gline { display:flex; justify-content:space-between; font-size:14px; margin-bottom:2px; }
+  .gline .sv { font-weight:700; } .gline .tg { color:#94a3b8; }
+  .contrib { display:flex; align-items:center; gap:8px; }
+  .contrib .pct { font-size:12px; font-weight:800; color:#4f46e5; margin-right:auto; }
+  .contrib input { width:90px; }
+  .contrib button { padding:8px 13px; border:none; border-radius:10px; background:#4f46e5; color:#fff; font-weight:700; font-size:13px; cursor:pointer; }
+  .danger h3 { color:#f43f5e; font-size:13px; font-weight:600; margin-bottom:4px; }
+  .danger p { font-size:12px; color:#94a3b8; margin-bottom:12px; }
+  .danger .clr { padding:9px 16px; border:none; border-radius:12px; background:#fff1f2; color:#e11d48; font-weight:700; font-size:14px; cursor:pointer; }
+  .danger .yes { padding:9px 16px; border:none; border-radius:12px; background:#f43f5e; color:#fff; font-weight:700; font-size:14px; cursor:pointer; margin-right:8px; }
+  .danger .no { padding:9px 16px; border:none; border-radius:12px; background:#f1f5f9; color:#475569; font-weight:700; font-size:14px; cursor:pointer; }
+  nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #e2e8f0; box-shadow:0 -2px 10px rgba(0,0,0,.04); padding-bottom:env(safe-area-inset-bottom); }
+  nav .inner { max-width:560px; margin:0 auto; display:flex; }
+  nav button { flex:1; border:none; background:none; padding:9px 0 10px; display:flex; flex-direction:column; align-items:center; gap:2px; color:#94a3b8; cursor:pointer; font-size:10px; font-weight:600; }
+  nav button.on { color:#4f46e5; }
+  nav .gi { font-size:19px; line-height:1; }
+  .note { text-align:center; font-size:11px; color:#cbd5e1; padding-top:6px; }
+  .bars { display:flex; align-items:flex-end; gap:10px; height:180px; padding-top:10px; overflow-x:auto; }
+  .bargroup { display:flex; flex-direction:column; align-items:center; gap:4px; min-width:46px; }
+  .barpair { display:flex; gap:3px; align-items:flex-end; height:140px; }
+  .barpair .b { width:13px; border-radius:4px 4px 0 0; }
+  .barlbl { font-size:10px; color:#94a3b8; }
+  .barleg { display:flex; gap:16px; justify-content:center; font-size:12px; margin-top:8px; }
+  .barleg span { display:flex; align-items:center; gap:6px; }
+  .banner { background:#eef2ff; border:1px solid #c7d2fe; border-radius:14px; padding:11px 13px; margin-bottom:14px; display:flex; align-items:center; gap:9px; }
+  .banner .bt { flex:1; font-size:13px; color:#3730a3; line-height:1.35; }
+  .banner .dl { border:none; background:#4f46e5; color:#fff; font-weight:700; font-size:13px; padding:8px 12px; border-radius:10px; cursor:pointer; }
+  .banner .lt { border:none; background:none; color:#6366f1; font-weight:700; font-size:13px; cursor:pointer; padding:6px; }
+  .snap { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid #f8fafc; font-size:13px; }
+  .snap .sl { color:#475569; }
+  .snap .sb { display:flex; gap:8px; }
+  .snap .rs { border:none; background:#eef2ff; color:#4f46e5; font-weight:700; font-size:12px; padding:6px 10px; border-radius:8px; cursor:pointer; }
+  .snap .ds { border:none; background:#f1f5f9; color:#475569; font-weight:700; font-size:12px; padding:6px 9px; border-radius:8px; cursor:pointer; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>My Finances</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <button class="cur-toggle" id="curToggle"></button>
+  </header>
+  <div id="banner"></div>
+  <div id="view"></div>
+</div>
+
+<nav><div class="inner" id="nav"></div></nav>
+
+<script>
+"use strict";
+
+// ---- safe storage: localStorage when available (your phone / hosted), in-memory fallback otherwise ----
+var mem = {};
+var store = {
+  read: function(k, def){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e){ return (k in mem) ? mem[k] : def; } },
+  write: function(k, val){ try { localStorage.setItem(k, JSON.stringify(val)); } catch(e){ mem[k] = val; } }
+};
+
+var SYM = { EGP:"E\u00A3", USD:"$" };
+var EXP_CATS = ["Groceries","Dining Out","Rent","Transport","Utilities","Shopping","Health","Entertainment","Subscriptions","Other"];
+var INC_CATS = ["Salary","Freelance","Bonus","Other"];
+var COLORS = ["#6366f1","#ec4899","#14b8a6","#f59e0b","#8b5cf6","#ef4444","#10b981","#3b82f6","#f97316","#64748b"];
+var MAX_SNAPS = 12;
+
+var state = {
+  tab: "overview",
+  txns: store.read("fin_txns", []),
+  goals: store.read("fin_goals", []),
+  settings: store.read("fin_settings", { rate:50, display:"EGP" }),
+  snapshots: store.read("fin_snapshots", []),
+  meta: store.read("fin_meta", { lastSnapMonth:null, lastBackupMonth:null, autoDownload:true }),
+  bannerDismissed: false,
+  f: { type:"expense", cur:"EGP", cat:"", date:today(), lump:false },
+  g: { cur:"EGP", kind:"savings" },
+  confirmClear: false
+};
+
+function today(){ return new Date().toISOString().slice(0,10); }
+function curMonth(){ return today().slice(0,7); }
+function mk(d){ return d.slice(0,7); }
+function mlabel(m){ if(!m) return "Never"; var p=m.split("-"); return new Date(p[0],p[1]-1).toLocaleString("en",{month:"short",year:"numeric"}); }
+function snapLabel(s){ return new Date(s.ts).toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"}); }
+function esc(s){ return (s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+function persist(){
+  store.write("fin_txns",state.txns); store.write("fin_goals",state.goals); store.write("fin_settings",state.settings);
+  store.write("fin_snapshots",state.snapshots); store.write("fin_meta",state.meta);
+}
+function hasData(){ return state.txns.length>0 || state.goals.length>0; }
+
+function toDisp(amt, cur){
+  var r = state.settings.rate || 50, d = state.settings.display;
+  if (cur === d) return amt;
+  if (cur === "USD" && d === "EGP") return amt * r;
+  if (cur === "EGP" && d === "USD") return amt / r;
+  return amt;
+}
+function fmt(n){ return (SYM[state.settings.display]||"") + Math.round(n).toLocaleString(); }
+
+// ---------- AUTOMATIC BACKUP ----------
+// Runs only when the app is opened. Once per new month: save an in-app snapshot,
+// and (if enabled) auto-download a backup file. A banner is the fallback if blocked.
+function snapshotIfDue(){
+  if (!hasData()) return;
+  var cm = curMonth();
+  if (state.meta.lastSnapMonth === cm) return;
+  state.snapshots.push({ ts:new Date().toISOString(), mk:cm,
+    txns:state.txns.slice(), goals:state.goals.slice(), settings:Object.assign({},state.settings) });
+  if (state.snapshots.length > MAX_SNAPS) state.snapshots = state.snapshots.slice(-MAX_SNAPS);
+  state.meta.lastSnapMonth = cm;
+  persist();
+}
+function backupDue(){ return hasData() && state.meta.lastBackupMonth !== curMonth(); }
+
+function renderBanner(){
+  var b = document.getElementById("banner");
+  if (backupDue() && !state.bannerDismissed){
+    b.innerHTML = '<div class="banner"><span style="font-size:18px">\uD83D\uDDD3\uFE0F</span>'
+      + '<div class="bt">Monthly backup due \u2014 your data lives only on this device. Save an off-device copy.</div>'
+      + '<button class="dl" data-act="export">Download</button>'
+      + '<button class="lt" data-act="bannerlater">Later</button></div>';
+  } else b.innerHTML = "";
+}
+
+// ---------- RENDER ----------
+function render(){
+  var s = state.settings;
+  document.getElementById("sub").textContent = "Viewing in " + s.display + " \u00B7 1 USD = " + s.rate + " EGP";
+  document.getElementById("curToggle").textContent = s.display + " \u21C4";
+  var v = document.getElementById("view");
+  if (state.tab === "overview") v.innerHTML = vOverview();
+  else if (state.tab === "add") v.innerHTML = vAdd();
+  else if (state.tab === "history") { v.innerHTML = vHistory(); drawBars(); }
+  else if (state.tab === "goals") v.innerHTML = vGoals();
+  else if (state.tab === "settings") v.innerHTML = vSettings();
+  renderNav();
+  renderBanner();
+}
+
+function renderNav(){
+  var tabs = [["overview","\uD83D\uDCB3","Overview"],["add","\u2795","Add"],["history","\uD83D\uDCC8","History"],["goals","\uD83C\uDFAF","Goals"],["settings","\u2699\uFE0F","Settings"]];
+  document.getElementById("nav").innerHTML = tabs.map(function(t){
+    return '<button class="'+(state.tab===t[0]?"on":"")+'" data-tab="'+t[0]+'"><span class="gi">'+t[1]+'</span>'+t[2]+'</button>';
+  }).join("");
+}
+
+function vOverview(){
+  var cur = curMonth();
+  var m = state.txns.filter(function(t){ return mk(t.date)===cur; });
+  var spend = m.filter(function(t){return t.type==="expense";}).reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
+  var inc = m.filter(function(t){return t.type==="income";}).reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
+  var net = inc - spend;
+  var rate = inc>0 ? Math.round(net/inc*100) : 0;
+
+  var byCat = {};
+  m.filter(function(t){return t.type==="expense";}).forEach(function(t){ byCat[t.cat]=(byCat[t.cat]||0)+toDisp(t.amount,t.cur); });
+  var pie = Object.keys(byCat).map(function(k){return {name:k,value:Math.round(byCat[k])};}).sort(function(a,b){return b.value-a.value;});
+  var lumps = m.filter(function(t){return t.type==="expense"&&t.lump;});
+
+  var h = '<div class="grid2">'
+    + statCard("green","\uD83D\uDCB5 Income", fmt(inc))
+    + statCard("rose","\uD83D\uDCB8 Spent", fmt(spend))
+    + statCard(net<0?"rose":"indigo","\uD83D\uDC37 Net Saved", fmt(net))
+    + statCard(rate<0?"rose":"amber","\uD83D\uDCC8 Savings Rate", rate+"%")
+    + '</div>';
+
+  h += '<div class="card"><div class="ctitle">This Month by Category</div>';
+  if (pie.length===0) h += '<div class="empty">No expenses logged this month yet.</div>';
+  else {
+    h += '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' + donut(pie) + '<div class="legend" style="flex:1;min-width:160px">';
+    pie.forEach(function(e,i){ h += '<div><span class="dot" style="background:'+COLORS[i%COLORS.length]+'"></span>'+esc(e.name)+'<span class="amt">'+fmt(e.value)+'</span></div>'; });
+    h += '</div></div>';
+  }
+  h += '</div>';
+
+  if (lumps.length){
+    h += '<div class="card"><div class="ctitle">\uD83D\uDCE6 Lump-Sum Purchases (this month)</div>';
+    lumps.forEach(function(t){ h += '<div class="gline"><span style="color:#475569">'+esc(t.note||t.cat)+'</span><span class="sv">'+fmt(toDisp(t.amount,t.cur))+'</span></div>'; });
+    h += '</div>';
+  }
+  return h;
+}
+function statCard(cls,lbl,val){ return '<div class="card stat"><div class="lbl '+cls+'">'+lbl+'</div><div class="val '+(cls==="rose"?"rose":"")+'">'+val+'</div></div>'; }
+
+function donut(data){
+  var total = data.reduce(function(a,d){return a+d.value;},0);
+  if (!total) return "";
+  var cx=70,cy=70,r=55,iw=22, ang=-Math.PI/2, segs="";
+  data.forEach(function(d,i){
+    var frac=d.value/total, a2=ang+frac*2*Math.PI;
+    var x1=cx+r*Math.cos(ang), y1=cy+r*Math.sin(ang), x2=cx+r*Math.cos(a2), y2=cy+r*Math.sin(a2);
+    var large=frac>0.5?1:0;
+    segs += '<path d="M '+x1.toFixed(2)+' '+y1.toFixed(2)+' A '+r+' '+r+' 0 '+large+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+'" fill="none" stroke="'+COLORS[i%COLORS.length]+'" stroke-width="'+iw+'"/>';
+    ang=a2;
+  });
+  return '<svg width="140" height="140" viewBox="0 0 140 140">'+segs+'</svg>';
+}
+
+function vAdd(){
+  var f = state.f;
+  var cats = f.type==="expense" ? EXP_CATS : INC_CATS;
+  var h = '<div class="card">';
+  h += '<div class="typetog">'
+    + '<button class="exp '+(f.type==="expense"?"on":"")+'" data-act="ftype" data-v="expense">\u2013 Expense</button>'
+    + '<button class="inc '+(f.type==="income"?"on":"")+'" data-act="ftype" data-v="income">+ Income</button></div>';
+  h += '<label>Amount</label><div class="row">'
+    + '<input class="amount" id="amt" type="number" inputmode="decimal" placeholder="0" value="'+(f.amount||"")+'">'
+    + '<div class="seg">'+["EGP","USD"].map(function(c){return '<button class="'+(f.cur===c?"on":"")+'" data-act="fcur" data-v="'+c+'">'+c+'</button>';}).join("")+'</div></div>';
+  h += '<label>Category</label><div class="chips">'
+    + cats.map(function(c){return '<button class="chip '+(f.cat===c?"on":"")+'" data-act="fcat" data-v="'+c+'">'+c+'</button>';}).join("") + '</div>';
+  h += '<div class="row"><div style="flex:1"><label>Date</label><input id="date" type="date" value="'+f.date+'"></div>'
+    + '<div style="flex:1"><label>Note</label><input id="note" placeholder="optional" value="'+esc(f.note||"")+'"></div></div>';
+  if (f.type==="expense")
+    h += '<label class="cb"><input type="checkbox" id="lump" '+(f.lump?"checked":"")+'> \uD83D\uDCE6 Big one-off / lump-sum purchase</label>';
+  h += '<button class="btn" id="addBtn">Add Transaction</button></div>';
+  return h;
+}
+
+function vHistory(){
+  var bm = {};
+  state.txns.forEach(function(t){
+    var k=mk(t.date); if(!bm[k]) bm[k]={m:k,sp:0,in:0};
+    var v=toDisp(t.amount,t.cur);
+    if(t.type==="expense") bm[k].sp+=v; else bm[k].in+=v;
+  });
+  var trend = Object.keys(bm).map(function(k){return bm[k];}).sort(function(a,b){return a.m.localeCompare(b.m);}).slice(-12);
+  state._trend = trend;
+
+  var h = '<div class="card"><div class="ctitle">Behavior Over Months</div>';
+  h += trend.length ? '<div class="bars" id="bars"></div><div class="barleg"><span><span class="dot" style="background:#10b981"></span>Income</span><span><span class="dot" style="background:#f43f5e"></span>Spending</span></div>'
+                    : '<div class="empty">Add transactions to see trends.</div>';
+  h += '</div>';
+
+  var sorted = state.txns.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+  h += '<div class="card"><div class="ctitle">All Transactions ('+state.txns.length+')</div>';
+  if (!sorted.length) h += '<div class="empty">Nothing yet.</div>';
+  else {
+    h += '<div class="scroll">';
+    sorted.forEach(function(t){
+      var icon = t.lump ? "\uD83D\uDCE6" : (t.type==="income" ? "\u2B06\uFE0F" : "\u2B07\uFE0F");
+      h += '<div class="tx"><div class="ic '+(t.type==="income"?"in":"out")+'">'+icon+'</div>'
+        + '<div class="mid"><div class="t">'+esc(t.cat)+(t.note?' <span>\u00B7 '+esc(t.note)+'</span>':'')+'</div>'
+        + '<div class="d">'+t.date+' \u00B7 '+t.amount.toLocaleString()+' '+t.cur+'</div></div>'
+        + '<div class="amt '+(t.type==="income"?"green":"")+'">'+(t.type==="income"?"+":"\u2013")+fmt(toDisp(t.amount,t.cur))+'</div>'
+        + '<button class="del" data-del="'+t.id+'">\uD83D\uDDD1</button></div>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function drawBars(){
+  var el = document.getElementById("bars"); if(!el||!state._trend) return;
+  var max = Math.max(1, Math.max.apply(null, state._trend.map(function(t){return Math.max(t.sp,t.in);})));
+  el.innerHTML = state._trend.map(function(t){
+    var hi = Math.round(t.in/max*138), hs = Math.round(t.sp/max*138);
+    return '<div class="bargroup"><div class="barpair">'
+      + '<div class="b" style="height:'+Math.max(2,hi)+'px;background:#10b981" title="Income '+fmt(t.in)+'"></div>'
+      + '<div class="b" style="height:'+Math.max(2,hs)+'px;background:#f43f5e" title="Spending '+fmt(t.sp)+'"></div>'
+      + '</div><div class="barlbl">'+mlabel(t.m).replace(" ","\n")+'</div></div>';
+  }).join("");
+}
+
+function vGoals(){
+  var g = state.g;
+  var h = '<div class="card"><div class="ctitle">New Goal</div>'
+    + '<input id="gname" placeholder="e.g. Emergency Fund" style="margin-bottom:8px" value="'+esc(g.name||"")+'">'
+    + '<div class="row"><input id="gtarget" type="number" inputmode="decimal" placeholder="Target amount" value="'+(g.target||"")+'">'
+    + '<div class="seg">'+["EGP","USD"].map(function(c){return '<button class="'+(g.cur===c?"on":"")+'" data-act="gcur" data-v="'+c+'">'+c+'</button>';}).join("")+'</div></div>'
+    + '<div class="row">'+["savings","investing"].map(function(k){return '<button class="chip '+(g.kind===k?"on":"")+'" style="flex:1;padding:10px;text-transform:capitalize" data-act="gkind" data-v="'+k+'">'+k+'</button>';}).join("")+'</div>'
+    + '<button class="btn" id="addGoal">Add Goal</button></div>';
+
+  if (!state.goals.length) h += '<div class="empty">No goals yet \u2014 set one above. \uD83C\uDFAF</div>';
+  state.goals.forEach(function(go){
+    var pct = Math.min(100, Math.round(go.saved/go.target*100));
+    var ic = go.kind==="investing" ? "\uD83D\uDCC8" : "\uD83D\uDC37";
+    h += '<div class="card"><div class="goalhead"><div><div class="nm">'+ic+' '+esc(go.name)+'</div><div class="kd">'+go.kind+'</div></div>'
+      + '<button class="del" data-delgoal="'+go.id+'">\uD83D\uDDD1</button></div>'
+      + '<div class="gline"><span class="sv">'+SYM[go.cur]+Math.round(go.saved).toLocaleString()+'</span><span class="tg">of '+SYM[go.cur]+go.target.toLocaleString()+'</span></div>'
+      + '<div class="pbar"><i style="width:'+pct+'%"></i></div>'
+      + '<div class="contrib"><span class="pct">'+pct+'%</span>'
+      + '<input type="number" inputmode="decimal" placeholder="Add '+SYM[go.cur]+'" data-gin="'+go.id+'">'
+      + '<button data-gadd="'+go.id+'">Add</button></div></div>';
+  });
+  return h;
+}
+
+function vSettings(){
+  var s = state.settings, m = state.meta;
+  var h = '<div class="card"><div class="ctitle">Exchange Rate</div>'
+    + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">How many EGP equal 1 USD. Update when the rate moves.</p>'
+    + '<div class="contrib"><span style="font-size:14px;font-weight:600">1 USD =</span>'
+    + '<input id="rate" type="number" inputmode="decimal" value="'+s.rate+'" style="width:90px">'
+    + '<span style="font-size:14px;font-weight:600">EGP</span>'
+    + '<button data-act="saverate" style="margin-left:auto;padding:9px 16px;border:none;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700">Save</button></div></div>';
+
+  h += '<div class="card"><div class="ctitle">Default Display Currency</div><div class="row" style="margin:6px 0 0">'
+    + ["EGP","USD"].map(function(c){return '<button class="chip '+(s.display===c?"on":"")+'" style="flex:1;padding:11px" data-act="setdisp" data-v="'+c+'">'+c+'</button>';}).join("")+'</div></div>';
+
+  // Automatic backup
+  h += '<div class="card"><div class="ctitle">Automatic Monthly Backup</div>'
+    + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Each new month, the first time you open the app it saves a snapshot automatically (kept here, last '+MAX_SNAPS+') and reminds you to download an off-device copy \u2014 the only thing that survives losing this phone.</p>'
+    + '<label class="cb" style="margin-bottom:10px"><input type="checkbox" '+(m.autoDownload?"checked":"")+' data-act="toggleauto"> Auto-download a backup file each new month</label>'
+    + '<div style="font-size:12px;color:#64748b;margin-bottom:'+(state.snapshots.length?"12px":"0")+'">Last off-device backup: <b>'+mlabel(m.lastBackupMonth)+'</b></div>';
+  if (state.snapshots.length){
+    h += '<div style="font-size:12px;font-weight:600;color:#64748b;margin-bottom:4px">Saved monthly snapshots</div>';
+    state.snapshots.slice().reverse().forEach(function(sn){
+      var idx = state.snapshots.indexOf(sn);
+      h += '<div class="snap"><span class="sl">'+snapLabel(sn)+' \u00B7 '+sn.txns.length+' txns</span>'
+        + '<span class="sb"><button class="rs" data-restoresnap="'+idx+'">Restore</button>'
+        + '<button class="ds" data-dlsnap="'+idx+'">\u2B07\uFE0F</button></span></div>';
+    });
+  }
+  h += '</div>';
+
+  // Manual backup / restore
+  h += '<div class="card"><div class="ctitle">Backup &amp; Restore (manual)</div>'
+    + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Download a full backup anytime, or restore one on any phone or computer.</p>'
+    + '<button class="btn" data-act="export" style="margin-bottom:8px">\u2B07\uFE0F Download backup (.json)</button>'
+    + '<button class="btn" data-act="csv" style="margin-bottom:8px;background:#0f766e">\uD83D\uDCCA Export to CSV (for Excel)</button>'
+    + '<label class="btn" style="background:#475569;display:block;text-align:center;cursor:pointer;margin:0">\u2B06\uFE0F Restore from backup<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label>'
+    + '</div>';
+
+  h += '<div class="card danger"><h3>Danger Zone</h3><p>Permanently delete all transactions and goals.</p>';
+  h += state.confirmClear
+    ? '<button class="yes" data-act="clearyes">Yes, delete everything</button><button class="no" data-act="clearno">Cancel</button>'
+    : '<button class="clr" data-act="clearask">Clear all data</button>';
+  h += '</div><div class="note">\uD83D\uDD12 Saved on this device \u00B7 works offline once installed.</div>';
+  return h;
+}
+
+// ---------- EVENTS (delegated) ----------
+document.getElementById("nav").addEventListener("click", function(e){
+  var b=e.target.closest("button[data-tab]"); if(!b) return;
+  state.tab=b.dataset.tab; state.confirmClear=false; render();
+});
+document.getElementById("curToggle").addEventListener("click", function(){
+  state.settings.display = state.settings.display==="EGP"?"USD":"EGP"; persist(); render();
+});
+document.getElementById("banner").addEventListener("click", function(e){
+  var t=e.target.closest("[data-act]"); if(!t) return;
+  if (t.dataset.act==="export"){ doExport(); render(); }
+  if (t.dataset.act==="bannerlater"){ state.bannerDismissed=true; renderBanner(); }
+});
+
+document.getElementById("view").addEventListener("click", function(e){
+  var t = e.target.closest("[data-act],[data-del],[data-delgoal],[data-gadd],[data-restoresnap],[data-dlsnap],#addBtn,#addGoal");
+  if(!t) return;
+
+  if (t.id==="addBtn"){
+    var amt=parseFloat(document.getElementById("amt").value);
+    if(!amt||amt<=0) return;
+    state.txns.unshift({ id:Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      type:state.f.type, amount:amt, cur:state.f.cur, cat:state.f.cat||"Other",
+      date:document.getElementById("date").value, note:document.getElementById("note").value.trim(),
+      lump: state.f.type==="expense" && document.getElementById("lump") ? document.getElementById("lump").checked : false });
+    persist();
+    state.f={ type:"expense", cur:"EGP", cat:"", date:today(), lump:false };
+    state.tab="overview"; render(); return;
+  }
+  if (t.id==="addGoal"){
+    var nm=document.getElementById("gname").value.trim(), tg=parseFloat(document.getElementById("gtarget").value);
+    if(!nm||!tg) return;
+    state.goals.push({ id:Date.now()+"", name:nm, target:tg, cur:state.g.cur, saved:0, kind:state.g.kind });
+    persist(); state.g={cur:"EGP",kind:"savings"}; render(); return;
+  }
+
+  var act=t.dataset.act, v=t.dataset.v;
+  if (act==="ftype"){ state.f.type=v; state.f.cat=""; if(v==="income") state.f.cur="USD"; syncForm(); render(); return; }
+  if (act==="fcur"){ syncForm(); state.f.cur=v; render(); return; }
+  if (act==="fcat"){ syncForm(); state.f.cat=v; render(); return; }
+  if (act==="gcur"){ state.g.cur=v; syncGoal(); render(); return; }
+  if (act==="gkind"){ state.g.kind=v; syncGoal(); render(); return; }
+  if (act==="saverate"){ state.settings.rate=parseFloat(document.getElementById("rate").value)||50; persist(); render(); return; }
+  if (act==="setdisp"){ state.settings.display=v; persist(); render(); return; }
+  if (act==="toggleauto"){ state.meta.autoDownload=!state.meta.autoDownload; persist(); render(); return; }
+  if (act==="export"){ doExport(); render(); return; }
+  if (act==="csv"){ doCsv(); return; }
+  if (act==="clearask"){ state.confirmClear=true; render(); return; }
+  if (act==="clearno"){ state.confirmClear=false; render(); return; }
+  if (act==="clearyes"){ state.txns=[]; state.goals=[]; state.confirmClear=false; persist(); render(); return; }
+
+  if (t.dataset.del){ state.txns=state.txns.filter(function(x){return x.id!==t.dataset.del;}); persist(); render(); return; }
+  if (t.dataset.delgoal){ state.goals=state.goals.filter(function(x){return x.id!==t.dataset.delgoal;}); persist(); render(); return; }
+  if (t.dataset.gadd){
+    var inp=document.querySelector('[data-gin="'+t.dataset.gadd+'"]'); var val=parseFloat(inp.value);
+    if(val){ state.goals=state.goals.map(function(g){ return g.id===t.dataset.gadd?Object.assign({},g,{saved:g.saved+val}):g; }); persist(); render(); }
+    return;
+  }
+  if (t.dataset.restoresnap!==undefined){
+    var sn=state.snapshots[+t.dataset.restoresnap];
+    if(sn){ state.txns=sn.txns.slice(); state.goals=sn.goals.slice(); state.settings=Object.assign({},sn.settings); persist(); render(); toast("Restored snapshot \u2705"); }
+    return;
+  }
+  if (t.dataset.dlsnap!==undefined){
+    var sd=state.snapshots[+t.dataset.dlsnap];
+    if(sd){ download("my-finances-"+sd.mk+".json", JSON.stringify({app:"my-finances",version:1,exportedAt:sd.ts,txns:sd.txns,goals:sd.goals,settings:sd.settings},null,2),"application/json"); toast("Snapshot downloaded \u2705"); }
+    return;
+  }
+});
+
+// restore from a chosen backup file
+document.getElementById("view").addEventListener("change", function(e){
+  if (e.target.id==="importFile" && e.target.files[0]) doImport(e.target.files[0]);
+});
+
+function download(name, content, mime){
+  var blob=new Blob([content],{type:mime}), url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+function doExport(){
+  var data={ app:"my-finances", version:1, exportedAt:new Date().toISOString(), txns:state.txns, goals:state.goals, settings:state.settings };
+  download("my-finances-backup-"+today()+".json", JSON.stringify(data,null,2), "application/json");
+  state.meta.lastBackupMonth = curMonth();
+  state.bannerDismissed = true;
+  persist();
+  toast("Backup downloaded \u2705");
+}
+function doCsv(){
+  var rows=[["Date","Type","Category","Amount","Currency","Note","LumpSum"]];
+  state.txns.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(t){
+    rows.push([t.date,t.type,t.cat,t.amount,t.cur,t.note||"",t.lump?"yes":""]);
+  });
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  download("my-finances-transactions-"+today()+".csv", csv, "text/csv");
+  toast("CSV downloaded \u2705");
+}
+function doImport(file){
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var d=JSON.parse(reader.result);
+      if (d.txns) state.txns=d.txns;
+      if (d.goals) state.goals=d.goals;
+      if (d.settings) state.settings=d.settings;
+      persist(); render();
+      toast("Restored "+(d.txns?d.txns.length:0)+" transactions \u2705");
+    }catch(err){ toast("Couldn't read that file \u274C"); }
+  };
+  reader.readAsText(file);
+}
+function toast(msg){
+  var d=document.createElement("div");
+  d.textContent=msg;
+  d.style.cssText="position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;z-index:99;box-shadow:0 6px 16px rgba(0,0,0,.25)";
+  document.body.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 2500);
+}
+
+// keep typed values when re-rendering the add/goal forms
+function syncForm(){
+  var a=document.getElementById("amt"), n=document.getElementById("note"), d=document.getElementById("date"), l=document.getElementById("lump");
+  if(a) state.f.amount=a.value; if(n) state.f.note=n.value; if(d) state.f.date=d.value||today(); if(l) state.f.lump=l.checked;
+}
+function syncGoal(){
+  var nm=document.getElementById("gname"), tg=document.getElementById("gtarget");
+  if(nm) state.g.name=nm.value; if(tg) state.g.target=tg.value;
+}
+
+// ---- startup: automatic monthly snapshot + optional auto-download ----
+snapshotIfDue();
+if (state.meta.autoDownload && backupDue()){
+  try { doExport(); } catch(e){ /* if blocked, the banner below will prompt */ }
+}
+render();
+</script>
