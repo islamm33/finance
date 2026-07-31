@@ -1,6 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finances">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEH0lEQVR42u3dQVbjMBRE0ViHVcB+miEsFYawH9gGPepBnwPdJJGNfv375hBJfimXbCfZTovw8Ovt44SyPL/ebSuMYyMwkgTfSIwkuTcSI0nujchIEnsjMpLEHmTGTzLbmY3ISErrQWYkpfUgM5Kk3oiMpAoyyIyktB5kRpLUg8xIknpYLiQxZr9DgJ9M6UFmJEk9yIwkqXVo9OjQ0hkVU3qQGUlSqxzIrhzSGZVTWkIjN6GlM6qntIRGdocGIoRWN5BQOyQ0VA5gaaHVDaTUDgkNlQMgNHAAm/4MCQ0QGiA0QGgQGiA0QGiA0AChQWiA0AChAUIDhAahAUIDhAamcmMJ5vL0cnv23zzev1u4SfgI1sHykpzQbSQmN6FjJSY3oaNFJjahI0UmNqEjRSb257gOHSBzwvgJTQZSqxx9BOhaQQaZzU9CO9jT0nGlsRCazNOlWX18hA6V+QhJqo2X0MVk/q4U57zWHv+zs9SDzDVkmPH6HTaKg8z/F2mVZJsxlnSpB5nrnaJJ/TU+sVK0a/4Zo7uDTRL60gNdbeN06XhT3wiDzPWvApA6WOhuMpO60aawi8xp8yD0FWmTJsEl80lKaQkNCS2dpTSh9U3zO4CIGyt7psveybXSmeXp5bb8G6FlQndJr44pPchsvoRuUjc6Un09XbaDhHb6NW9COz1aV0IDhFY3Gs9fQoPQwKqUvfV91MZl7wd9Vq0CVW+Dt0hoD773WQeVA4QGCA0QGiA0CA0QGiA0QGiA0CB0KD4I0Gcdyj6c9Hj/fsgB6vS9HEe/hoQGCA1C64/mT2iA0C03LtaV0E675k1oqBxOj+oGoZ1+zZfQDrJ57kDET1LseRu80/dyJNS3tpvC9PTqekUnRujuPzh57bxSNtcu20FCS2npTGh90zwIfdxOvboMl44/7cZUZEJ3k5rMDSpHF6nJ/Dc3J3wpycoHXV9uuCm8VshVpbl2XMkPdMVf5Zgh9SpizxhL+tOJfpKiSFrPeP0Oj9puD7/ePrp141XeJGnjJXTIZmqmLKuPj9ANrxCcI9BKYyE0qeP3DjaFDrb5SWhpTWQJTQIyEzpVBjKrHBEVhMiEjhCbyISOEJvIhC4vN4kJXV5uEhO6rOTkJTTwKa5Dg9AAoQFCA2cK/fx6t1kGJPD8erdJaKgcAKGBo4TWo5HQnyU0VA6ghNBqB6rXDQkNlQMoI7Tagcp1Q0Ijv3JIaVRNZwmNHptCKY2K6fzPhCY1qsmscqBH5ZDSqJjO30poUqOKzN+uHKRGBZl1aPTq0FIaldL57IQmNVaW+aLKQWqsKvPpdDpdJacvesQqIk/ZFEprrCTz1UKTGivJfHXlUEGwisjTElpaYyVndhNQWuMnwm/3RCU2jjyLH1oRyE3ivfmxzktuEkcJTXAC78FvxT4r1NdB1QUAAAAASUVORK5CYII=">
 <title>My Finances</title>
 <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22My%20Finances%22%2C%22short_name%22%3A%22Finances%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%234f46e5%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252240%2522%2520fill%253D%2522%25234f46e5%2522%252F%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522130%2522%2520font-size%253D%252290%2522%2520text-anchor%253D%2522middle%2522%253E%25F0%259F%2592%25B0%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 <style>
@@ -15,13 +20,14 @@
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
   .stat .lbl { font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; margin-bottom:4px; }
   .stat .val { font-size:20px; font-weight:800; }
-  .green{color:#059669}.rose{color:#f43f5e}.indigo{color:#4f46e5}.amber{color:#d97706}
+  .green{color:#059669}.rose{color:#f43f5e}.indigo{color:#4f46e5}.amber{color:#d97706}.slate{color:#475569}
   .ctitle { font-size:13px; font-weight:600; color:#64748b; margin-bottom:10px; }
   .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; }
   .legend div { display:flex; align-items:center; gap:6px; width:100%; }
   .dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
   .legend .amt { margin-left:auto; font-weight:700; }
   label { font-size:12px; font-weight:600; color:#64748b; display:block; margin-bottom:5px; }
+  label .req { color:#f43f5e; font-weight:700; }
   input { width:100%; padding:10px 12px; border:1px solid #e2e8f0; border-radius:12px; font-size:14px; outline:none; }
   input:focus { border-color:#818cf8; }
   input.amount { font-size:24px; font-weight:800; }
@@ -32,17 +38,22 @@
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
   .chip { padding:7px 13px; border:none; border-radius:999px; background:#f1f5f9; color:#475569; font-size:13px; font-weight:500; cursor:pointer; }
   .chip.on { background:#4f46e5; color:#fff; }
-  .typetog { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
-  .typetog button { padding:11px; border:none; border-radius:12px; font-weight:700; font-size:14px; background:#f1f5f9; color:#64748b; cursor:pointer; }
+  .chip.sub { background:#eef2ff; color:#4338ca; }
+  .chip.sub.on { background:#4338ca; color:#fff; }
+  .chip.warn { background:#fff1f2; color:#e11d48; }
+  .chip.warn.on { background:#e11d48; color:#fff; }
+  .typetog { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px; }
+  .typetog button { padding:11px 4px; border:none; border-radius:12px; font-weight:700; font-size:13px; background:#f1f5f9; color:#64748b; cursor:pointer; }
   .typetog button.exp.on { background:#f43f5e; color:#fff; }
   .typetog button.inc.on { background:#10b981; color:#fff; }
+  .typetog button.trf.on { background:#4f46e5; color:#fff; }
   .btn { width:100%; padding:13px; border:none; border-radius:12px; background:#4f46e5; color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
   .btn:active { background:#4338ca; }
   .cb { display:flex; align-items:center; gap:8px; font-size:14px; color:#475569; margin-bottom:16px; cursor:pointer; }
   .cb input { width:18px; height:18px; accent-color:#4f46e5; }
   .tx { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid #f8fafc; }
   .tx .ic { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; }
-  .tx .ic.in { background:#ecfdf5; } .tx .ic.out { background:#fff1f2; }
+  .tx .ic.in { background:#ecfdf5; } .tx .ic.out { background:#fff1f2; } .tx .ic.tr { background:#eef2ff; }
   .tx .mid { flex:1; min-width:0; }
   .tx .mid .t { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tx .mid .t span { color:#94a3b8; font-weight:400; }
@@ -53,6 +64,7 @@
   .empty { text-align:center; color:#94a3b8; font-size:14px; padding:24px 0; }
   .pbar { height:10px; background:#f1f5f9; border-radius:999px; overflow:hidden; margin:6px 0 12px; }
   .pbar i { display:block; height:100%; background:linear-gradient(90deg,#6366f1,#8b5cf6); border-radius:999px; }
+  .pbar i.over { background:linear-gradient(90deg,#fb7185,#e11d48); }
   .goalhead { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
   .goalhead .nm { font-weight:700; font-size:15px; }
   .goalhead .kd { font-size:11px; color:#94a3b8; text-transform:capitalize; }
@@ -81,7 +93,9 @@
   .barleg { display:flex; gap:16px; justify-content:center; font-size:12px; margin-top:8px; }
   .barleg span { display:flex; align-items:center; gap:6px; }
   .banner { background:#eef2ff; border:1px solid #c7d2fe; border-radius:14px; padding:11px 13px; margin-bottom:14px; display:flex; align-items:center; gap:9px; }
+  .banner.alert { background:#fff1f2; border-color:#fecdd3; }
   .banner .bt { flex:1; font-size:13px; color:#3730a3; line-height:1.35; }
+  .banner.alert .bt { color:#9f1239; }
   .banner .dl { border:none; background:#4f46e5; color:#fff; font-weight:700; font-size:13px; padding:8px 12px; border-radius:10px; cursor:pointer; }
   .banner .lt { border:none; background:none; color:#6366f1; font-weight:700; font-size:13px; cursor:pointer; padding:6px; }
   .snap { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid #f8fafc; font-size:13px; }
@@ -89,6 +103,11 @@
   .snap .sb { display:flex; gap:8px; }
   .snap .rs { border:none; background:#eef2ff; color:#4f46e5; font-weight:700; font-size:12px; padding:6px 10px; border-radius:8px; cursor:pointer; }
   .snap .ds { border:none; background:#f1f5f9; color:#475569; font-weight:700; font-size:12px; padding:6px 9px; border-radius:8px; cursor:pointer; }
+  .bkt { display:flex; justify-content:space-between; align-items:baseline; padding:8px 0; border-bottom:1px solid #f8fafc; }
+  .bkt .bn { font-size:14px; font-weight:600; }
+  .bkt .bd { font-size:11px; color:#94a3b8; font-weight:400; }
+  .bkt .bv { font-size:14px; font-weight:700; }
+  .hint { font-size:11px; color:#94a3b8; margin:-8px 0 14px; line-height:1.4; }
 </style>
 
 <div class="wrap">
@@ -108,31 +127,89 @@
 <script>
 "use strict";
 
-// ---- safe storage: localStorage when available (your phone / hosted), in-memory fallback otherwise ----
+// ---- safe storage: localStorage when available, in-memory fallback otherwise ----
 var mem = {};
 var store = {
   read: function(k, def){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e){ return (k in mem) ? mem[k] : def; } },
   write: function(k, val){ try { localStorage.setItem(k, JSON.stringify(val)); } catch(e){ mem[k] = val; } }
 };
 
+// Is this browser actually persisting anything? If localStorage throws
+// (private browsing, blocked storage), the fallback above keeps the app
+// working but everything vanishes on reload — so say so loudly.
+var STORAGE_OK = (function(){
+  try { localStorage.setItem("__probe","1"); localStorage.removeItem("__probe"); return true; }
+  catch(e){ return false; }
+})();
+// Ask the browser to treat this data as durable. Reduces the chance the OS
+// evicts it to reclaim space. Supported on Chrome/Android; ignored elsewhere.
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(function(){});
+}
+
 var SYM = { EGP:"E\u00A3", USD:"$" };
-var EXP_CATS = ["Groceries","Dining Out","Rent","Transport","Utilities","Shopping","Health","Entertainment","Subscriptions","Other"];
-var INC_CATS = ["Salary","Freelance","Bonus","Other"];
-var COLORS = ["#6366f1","#ec4899","#14b8a6","#f59e0b","#8b5cf6","#ef4444","#10b981","#3b82f6","#f97316","#64748b"];
+
+// ===================== CATEGORY SYSTEM =====================
+// Two levels. Bucket is DERIVED from category, never typed, so the same
+// category can never drift between buckets from one month to the next.
+var CATS = {
+  "Housing & Utilities": { bucket:"Committed", subs:["Internet","Mobile","Electricity","Water","Building fees"] },
+  "Groceries":           { bucket:"Living",    subs:["Weekly shop","Pantry & coffee","Household supplies"] },
+  "Dining Out":          { bucket:"Living",    subs:["Meals","Coffee & snacks","Delivery"] },
+  "Transport":           { bucket:"Living",    subs:["Ride-hail","Public transport","Fuel","Parking"] },
+  "Health \u2013 Medical":  { bucket:"Committed", subs:["Doctor visit","Labs & imaging","Medication (acute)","Medication (maintenance)"] },
+  "Health \u2013 Vitamins": { bucket:"Committed", subs:["Vitamins","Supplements","Protein & nutrition"] },
+  "Health \u2013 Mental":   { bucket:"Committed", subs:["Therapy","Psychiatry","Psychiatric medication"] },
+  "Fitness":             { bucket:"Committed", subs:["Swimming","Gym","Sports gear"] },
+  "Family Support":      { bucket:"Lumpy",     subs:["Helper salary","Regular transfer","Family medical","Gifts","Treating family"] },
+  "Charity":             { bucket:"Lumpy",     subs:["Sadaka","Zakat"] },
+  "Debt & Installments": { bucket:"Lumpy",     subs:["Phone installment","Other installment"] },
+  "Personal Goods":      { bucket:"Lumpy",     subs:["Clothing & footwear","Grooming","Bags & accessories"] },
+  "Home & Equipment":    { bucket:"Lumpy",     subs:["Furniture","Office setup","Electronics","Appliances"] },
+  "Entertainment":       { bucket:"Lumpy",     subs:["Outings","Subscriptions","Hobbies","Events"] },
+  "UNSORTED":            { bucket:"Lumpy",     subs:["Needs a category"] }
+};
+// Subcategories that override their category's bucket.
+// The helper is a fixed monthly wage, so it is Committed even though
+// most Family Support is irregular.
+var SUB_BUCKET = { "Family Support|Helper salary":"Committed", "Family Support|Regular transfer":"Committed" };
+
+var INC_CATS = ["Salary","Bonus","Freelance","Reimbursement","Gift received","Other income"];
+var TRF_CATS = ["Emergency fund","Investments","Irregular fund"];
+var RECURRING = ["Monthly","Annual","One-off","Unsure"];
+
+var EXP_CAT_NAMES = Object.keys(CATS);
+var BUCKETS = ["Committed","Living","Lumpy"];
+var BUCKET_DESC = {
+  Committed:"Recurring, hard to change month to month",
+  Living:"Recurring, you control the level",
+  Lumpy:"Irregular \u2014 pay from the irregular fund"
+};
+var COLORS = ["#6366f1","#ec4899","#14b8a6","#f59e0b","#8b5cf6","#ef4444","#10b981","#3b82f6","#f97316","#64748b","#a855f7","#0ea5e9","#84cc16","#f43f5e","#94a3b8"];
 var MAX_SNAPS = 12;
+var NOTE_REQUIRED_OVER = 500;   // note required above this amount
+var UNSORTED_CAP = 0.05;        // warn if UNSORTED exceeds 5% of a month
+
+function bucketOf(cat, sub){
+  var ov = SUB_BUCKET[cat + "|" + sub];
+  if (ov) return ov;
+  return CATS[cat] ? CATS[cat].bucket : "Lumpy";
+}
 
 var state = {
   tab: "overview",
   txns: store.read("fin_txns", []),
   goals: store.read("fin_goals", []),
-  settings: store.read("fin_settings", { rate:50, display:"EGP" }),
+  settings: store.read("fin_settings", { rate:50, display:"EGP", monthlyTarget:18000, irregularFund:8000 }),
   snapshots: store.read("fin_snapshots", []),
-  meta: store.read("fin_meta", { lastSnapMonth:null, lastBackupMonth:null, autoDownload:true }),
+  meta: store.read("fin_meta", { lastSnapMonth:null, lastBackupMonth:null, autoDownload:true, schema:1 }),
   bannerDismissed: false,
-  f: { type:"expense", cur:"EGP", cat:"", date:today(), lump:false },
+  f: { type:"expense", cur:"EGP", cat:"", sub:"", date:today(), recurring:"" },
   g: { cur:"EGP", kind:"savings" },
   confirmClear: false
 };
+if (state.settings.monthlyTarget === undefined) state.settings.monthlyTarget = 18000;
+if (state.settings.irregularFund === undefined) state.settings.irregularFund = 8000;
 
 function today(){ return new Date().toISOString().slice(0,10); }
 function curMonth(){ return today().slice(0,7); }
@@ -155,9 +232,71 @@ function toDisp(amt, cur){
 }
 function fmt(n){ return (SYM[state.settings.display]||"") + Math.round(n).toLocaleString(); }
 
+// ===================== ONE-TIME MIGRATION (old categories -> new) =====================
+// Maps your existing rows onto the new two-level system using the Note text,
+// exactly as the spending analysis did. Takes a snapshot first so it is undoable
+// from Settings > Saved monthly snapshots.
+function migrateTxn(t){
+  var n = (t.note||"").trim().toLowerCase();
+  var old = t.cat || "Other";
+  var amt = t.amount || 0;
+  var cat, sub, rec = "";
+
+  // note-driven rules first (most specific)
+  if (n === "mom's money")               { cat="Family Support"; sub="Gifts"; rec="One-off"; }
+  // "Omar's" recurrence was never confirmed, so it must NOT land in a
+  // subcategory that forces the Committed bucket. Change it to "Regular
+  // transfer" yourself if it does turn out to repeat.
+  else if (n === "omar's")               { cat="Family Support"; sub="Gifts"; rec="Unsure"; }
+  else if (n === "mariam phone installment") { cat="Debt & Installments"; sub="Phone installment"; rec="Monthly"; }
+  else if (n === "3zoomt omar")          { cat="Family Support"; sub="Treating family"; rec="One-off"; }
+  else if (n === "family medication")    { cat="Family Support"; sub="Family medical"; rec="Unsure"; }
+  else if (n === "sadaka")               { cat="Charity"; sub="Sadaka"; rec="One-off"; }
+  else if (n === "swimming")             { cat="Fitness"; sub="Swimming"; rec="Monthly"; }
+  else if (n === "therapy")              { cat="Health \u2013 Mental"; sub="Therapy"; rec="Monthly"; }
+  else if (n === "psychiatrist")         { cat="Health \u2013 Mental"; sub="Psychiatry"; rec="Monthly"; }
+  else if (n === "anti depressant")      { cat="Health \u2013 Mental"; sub="Psychiatric medication"; rec="Monthly"; }
+  else if (n === "monoxidil")            { cat="Health \u2013 Medical"; sub="Medication (maintenance)"; rec="Monthly"; }
+  else if (n === "medicine")             { cat="Health \u2013 Medical"; sub="Medication (acute)"; rec="Unsure"; }
+  else if (n === "bundle mobile phone")  { cat="Housing & Utilities"; sub="Mobile"; rec="Monthly"; }
+  else if (n === "coffee blend")         { cat="Groceries"; sub="Pantry & coffee"; rec="Unsure"; }
+  else if (n === "17 days salary")       { cat="Salary"; sub=""; rec=""; }
+  // then old-category rules
+  else if (old === "Transport")     { cat="Transport"; sub = amt<=60 ? "Public transport" : "Ride-hail"; rec="Monthly"; }
+  else if (old === "Groceries")     { cat="Groceries"; sub="Weekly shop"; rec="Monthly"; }
+  else if (old === "Dining Out")    { cat="Dining Out"; sub="Meals"; rec="Monthly"; }
+  else if (old === "Health")        { cat="Health \u2013 Medical"; sub="Medication (acute)"; rec="Unsure"; }
+  else if (old === "Shopping")      { cat="Personal Goods"; sub="Clothing & footwear"; rec="One-off"; }
+  else if (old === "Utilities")     { cat="Housing & Utilities"; sub="Mobile"; rec="Monthly"; }
+  else if (old === "Entertainment") { cat="Entertainment"; sub="Outings"; rec="One-off"; }
+  else if (old === "Rent")          { cat="Housing & Utilities"; sub="Building fees"; rec="Monthly"; }
+  else if (old === "Subscriptions") { cat="Entertainment"; sub="Subscriptions"; rec="Monthly"; }
+  else if (t.type === "income")     { cat = (old==="Other" ? "Salary" : old); sub=""; }
+  else                             { cat="UNSORTED"; sub="Needs a category"; rec="Unsure"; }
+
+  var out = Object.assign({}, t);
+  out.cat = cat;
+  out.sub = sub || "";
+  out.recurring = t.recurring || rec;
+  out.entryDate = t.entryDate || t.date;
+  delete out.lump;   // replaced by the Recurring field
+  return out;
+}
+function migrate(){
+  if (state.meta.schema === 2) return;
+  if (state.txns.length){
+    state.snapshots.push({ ts:new Date().toISOString(), mk:curMonth(), premigration:true,
+      txns:state.txns.slice(), goals:state.goals.slice(), settings:Object.assign({},state.settings) });
+    if (state.snapshots.length > MAX_SNAPS) state.snapshots = state.snapshots.slice(-MAX_SNAPS);
+  }
+  var n = state.txns.length;
+  state.txns = state.txns.map(migrateTxn);
+  state.meta.schema = 2;
+  persist();
+  if (n) setTimeout(function(){ toast("Recategorised " + n + " transactions \u2705"); }, 400);
+}
+
 // ---------- AUTOMATIC BACKUP ----------
-// Runs only when the app is opened. Once per new month: save an in-app snapshot,
-// and (if enabled) auto-download a backup file. A banner is the fallback if blocked.
 function snapshotIfDue(){
   if (!hasData()) return;
   var cm = curMonth();
@@ -170,14 +309,50 @@ function snapshotIfDue(){
 }
 function backupDue(){ return hasData() && state.meta.lastBackupMonth !== curMonth(); }
 
+// ---------- monthly maths ----------
+function monthTxns(m){ return state.txns.filter(function(t){ return mk(t.date)===m; }); }
+function sumBucket(list, bkt){
+  return list.filter(function(t){ return t.type==="expense" && bucketOf(t.cat,t.sub)===bkt; })
+             .reduce(function(a,t){ return a+toDisp(t.amount,t.cur); },0);
+}
+function recurringSpend(list){ return sumBucket(list,"Committed") + sumBucket(list,"Living"); }
+
+function daysSince(iso){
+  if(!iso) return null;
+  return Math.floor((Date.now()-new Date(iso).getTime())/86400000);
+}
 function renderBanner(){
-  var b = document.getElementById("banner");
+  var b = document.getElementById("banner"), h = "";
+
+  if (!STORAGE_OK){
+    h += '<div class="banner alert"><span style="font-size:18px">\u26A0\uFE0F</span>'
+      + '<div class="bt"><b>Nothing is being saved.</b> This browser is blocking storage, so anything you log '
+      + 'will disappear when you close the tab. Private browsing is the usual cause \u2014 open the app in a normal tab.</div></div>';
+  }
+
+  var dsb = daysSince(state.meta.lastBackupAt);
+  if (STORAGE_OK && dsb !== null && dsb >= 30){
+    h += '<div class="banner alert"><span style="font-size:18px">\uD83D\uDCE6</span>'
+      + '<div class="bt">Last off-device backup was <b>' + dsb + ' days</b> ago. Browser storage can be cleared '
+      + 'without warning \u2014 save a copy now.</div>'
+      + '<button class="dl" data-act="export">Save</button></div>';
+  }
+  var m = monthTxns(curMonth());
+  var uns = m.filter(function(t){ return t.type==="expense" && t.cat==="UNSORTED"; })
+             .reduce(function(a,t){ return a+toDisp(t.amount,t.cur); },0);
+  var spend = m.filter(function(t){return t.type==="expense";}).reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
+  if (spend>0 && uns/spend > UNSORTED_CAP){
+    h += '<div class="banner alert"><span style="font-size:18px">\uD83E\uDDF9</span>'
+      + '<div class="bt">UNSORTED is ' + Math.round(uns/spend*100) + '% of this month (' + fmt(uns) + '). '
+      + 'That is a missing category, not a category. Sort these or add a new one.</div></div>';
+  }
   if (backupDue() && !state.bannerDismissed){
-    b.innerHTML = '<div class="banner"><span style="font-size:18px">\uD83D\uDDD3\uFE0F</span>'
+    h += '<div class="banner"><span style="font-size:18px">\uD83D\uDDD3\uFE0F</span>'
       + '<div class="bt">Monthly backup due \u2014 your data lives only on this device. Save an off-device copy.</div>'
       + '<button class="dl" data-act="export">Download</button>'
       + '<button class="lt" data-act="bannerlater">Later</button></div>';
-  } else b.innerHTML = "";
+  }
+  b.innerHTML = h;
 }
 
 // ---------- RENDER ----------
@@ -204,26 +379,50 @@ function renderNav(){
 
 function vOverview(){
   var cur = curMonth();
-  var m = state.txns.filter(function(t){ return mk(t.date)===cur; });
+  var m = monthTxns(cur);
   var spend = m.filter(function(t){return t.type==="expense";}).reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
   var inc = m.filter(function(t){return t.type==="income";}).reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
-  var net = inc - spend;
-  var rate = inc>0 ? Math.round(net/inc*100) : 0;
-
-  var byCat = {};
-  m.filter(function(t){return t.type==="expense";}).forEach(function(t){ byCat[t.cat]=(byCat[t.cat]||0)+toDisp(t.amount,t.cur); });
-  var pie = Object.keys(byCat).map(function(k){return {name:k,value:Math.round(byCat[k])};}).sort(function(a,b){return b.value-a.value;});
-  var lumps = m.filter(function(t){return t.type==="expense"&&t.lump;});
+  var moved = m.filter(function(t){return t.type==="transfer";}).reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
+  var rec = recurringSpend(m);
+  var target = state.settings.monthlyTarget || 0;
+  var pct = target>0 ? Math.round(rec/target*100) : 0;
 
   var h = '<div class="grid2">'
     + statCard("green","\uD83D\uDCB5 Income", fmt(inc))
     + statCard("rose","\uD83D\uDCB8 Spent", fmt(spend))
-    + statCard(net<0?"rose":"indigo","\uD83D\uDC37 Net Saved", fmt(net))
-    + statCard(rate<0?"rose":"amber","\uD83D\uDCC8 Savings Rate", rate+"%")
+    + statCard("indigo","\uD83C\uDFE6 Moved to savings", fmt(moved))
+    + statCard(inc>0 && (inc-spend)<0 ? "rose":"amber","\uD83D\uDCC8 Savings rate", (inc>0?Math.round((inc-spend)/inc*100):0)+"%")
     + '</div>';
 
-  h += '<div class="card"><div class="ctitle">This Month by Category</div>';
-  if (pie.length===0) h += '<div class="empty">No expenses logged this month yet.</div>';
+  // the number that matters: recurring vs target
+  h += '<div class="card"><div class="ctitle">Recurring spend vs your target</div>'
+    + '<div class="gline"><span class="sv" style="font-size:20px;font-weight:800;color:'+(pct>100?"#e11d48":"#4f46e5")+'">'+fmt(rec)+'</span>'
+    + '<span class="tg">target '+fmt(target)+'</span></div>'
+    + '<div class="pbar"><i class="'+(pct>100?"over":"")+'" style="width:'+Math.min(100,pct)+'%"></i></div>'
+    + '<div class="hint">'+(pct>100
+        ? "Over by " + fmt(rec-target) + ". Check it is not a Lumpy item filed as Committed or Living."
+        : "Committed + Living only. Lumpy spending is excluded \u2014 that comes from the irregular fund.")
+    + '</div></div>';
+
+  // buckets
+  h += '<div class="card"><div class="ctitle">This month by bucket</div>';
+  if (spend===0) h += '<div class="empty">No expenses logged this month yet.</div>';
+  else {
+    BUCKETS.forEach(function(b){
+      var v = sumBucket(m,b);
+      h += '<div class="bkt"><div><div class="bn">'+b+'</div><div class="bd">'+BUCKET_DESC[b]+'</div></div>'
+        + '<div class="bv">'+fmt(v)+'</div></div>';
+    });
+    h += '<div class="hint" style="margin-top:10px;margin-bottom:0">Bucket is set automatically by category \u2014 you never choose it, so it cannot drift.</div>';
+  }
+  h += '</div>';
+
+  var byCat = {};
+  m.filter(function(t){return t.type==="expense";}).forEach(function(t){ byCat[t.cat]=(byCat[t.cat]||0)+toDisp(t.amount,t.cur); });
+  var pie = Object.keys(byCat).map(function(k){return {name:k,value:Math.round(byCat[k])};}).sort(function(a,b){return b.value-a.value;});
+
+  h += '<div class="card"><div class="ctitle">This month by category</div>';
+  if (pie.length===0) h += '<div class="empty">Nothing yet. Tap Add to log something.</div>';
   else {
     h += '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' + donut(pie) + '<div class="legend" style="flex:1;min-width:160px">';
     pie.forEach(function(e,i){ h += '<div><span class="dot" style="background:'+COLORS[i%COLORS.length]+'"></span>'+esc(e.name)+'<span class="amt">'+fmt(e.value)+'</span></div>'; });
@@ -231,10 +430,15 @@ function vOverview(){
   }
   h += '</div>';
 
-  if (lumps.length){
-    h += '<div class="card"><div class="ctitle">\uD83D\uDCE6 Lump-Sum Purchases (this month)</div>';
-    lumps.forEach(function(t){ h += '<div class="gline"><span style="color:#475569">'+esc(t.note||t.cat)+'</span><span class="sv">'+fmt(toDisp(t.amount,t.cur))+'</span></div>'; });
-    h += '</div>';
+  // things whose recurrence you never confirmed
+  var unsure = m.filter(function(t){ return t.type==="expense" && (!t.recurring || t.recurring==="Unsure"); });
+  if (unsure.length){
+    var uv = unsure.reduce(function(a,t){return a+toDisp(t.amount,t.cur);},0);
+    h += '<div class="card"><div class="ctitle">\u2753 Recurrence not confirmed ('+unsure.length+')</div>';
+    unsure.forEach(function(t){
+      h += '<div class="gline"><span style="color:#475569">'+esc(t.note||t.sub||t.cat)+'</span><span class="sv">'+fmt(toDisp(t.amount,t.cur))+'</span></div>';
+    });
+    h += '<div class="hint" style="margin-top:10px;margin-bottom:0">'+fmt(uv)+' you cannot yet budget for. Whether these repeat is the one thing later analysis can never recover.</div></div>';
   }
   return h;
 }
@@ -256,21 +460,48 @@ function donut(data){
 
 function vAdd(){
   var f = state.f;
-  var cats = f.type==="expense" ? EXP_CATS : INC_CATS;
+  var cats = f.type==="expense" ? EXP_CAT_NAMES : (f.type==="income" ? INC_CATS : TRF_CATS);
   var h = '<div class="card">';
   h += '<div class="typetog">'
     + '<button class="exp '+(f.type==="expense"?"on":"")+'" data-act="ftype" data-v="expense">\u2013 Expense</button>'
-    + '<button class="inc '+(f.type==="income"?"on":"")+'" data-act="ftype" data-v="income">+ Income</button></div>';
+    + '<button class="inc '+(f.type==="income"?"on":"")+'" data-act="ftype" data-v="income">+ Income</button>'
+    + '<button class="trf '+(f.type==="transfer"?"on":"")+'" data-act="ftype" data-v="transfer">\u21C4 Transfer</button></div>';
+
+  if (f.type==="transfer")
+    h += '<div class="hint" style="margin-top:-8px">Money moved to savings or investments. Counted separately, never as spending.</div>';
+
   h += '<label>Amount</label><div class="row">'
     + '<input class="amount" id="amt" type="number" inputmode="decimal" placeholder="0" value="'+(f.amount||"")+'">'
     + '<div class="seg">'+["EGP","USD"].map(function(c){return '<button class="'+(f.cur===c?"on":"")+'" data-act="fcur" data-v="'+c+'">'+c+'</button>';}).join("")+'</div></div>';
-  h += '<label>Category</label><div class="chips">'
-    + cats.map(function(c){return '<button class="chip '+(f.cat===c?"on":"")+'" data-act="fcat" data-v="'+c+'">'+c+'</button>';}).join("") + '</div>';
+
+  h += '<label>Category <span class="req">*</span></label><div class="chips">'
+    + cats.map(function(c){
+        var cls = "chip" + (f.cat===c?" on":"") + (c==="UNSORTED"?" warn":"");
+        return '<button class="'+cls+'" data-act="fcat" data-v="'+esc(c)+'">'+esc(c)+'</button>';
+      }).join("") + '</div>';
+
+  if (f.type==="expense" && f.cat && CATS[f.cat]){
+    h += '<label>Subcategory <span class="req">*</span></label><div class="chips">'
+      + CATS[f.cat].subs.map(function(sc){
+          return '<button class="chip sub '+(f.sub===sc?"on":"")+'" data-act="fsub" data-v="'+esc(sc)+'">'+esc(sc)+'</button>';
+        }).join("") + '</div>';
+    h += '<div class="hint">Bucket: <b>'+bucketOf(f.cat,f.sub)+'</b> \u00B7 set automatically.</div>';
+  }
+
+  if (f.type==="expense"){
+    h += '<label>Does this repeat? <span class="req">*</span></label><div class="chips">'
+      + RECURRING.map(function(rc){
+          return '<button class="chip '+(f.recurring===rc?"on":"")+'" data-act="frec" data-v="'+rc+'">'+rc+'</button>';
+        }).join("") + '</div>'
+      + '<div class="hint">Answer now \u2014 this is the one field that cannot be worked out later.</div>';
+  }
+
+  var noteNeeded = f.type==="expense" && parseFloat(f.amount)>NOTE_REQUIRED_OVER;
   h += '<div class="row"><div style="flex:1"><label>Date</label><input id="date" type="date" value="'+f.date+'"></div>'
-    + '<div style="flex:1"><label>Note</label><input id="note" placeholder="optional" value="'+esc(f.note||"")+'"></div></div>';
-  if (f.type==="expense")
-    h += '<label class="cb"><input type="checkbox" id="lump" '+(f.lump?"checked":"")+'> \uD83D\uDCE6 Big one-off / lump-sum purchase</label>';
-  h += '<button class="btn" id="addBtn">Add Transaction</button></div>';
+    + '<div style="flex:1"><label>Note'+(noteNeeded?' <span class="req">*</span>':'')+'</label>'
+    + '<input id="note" placeholder="'+(noteNeeded?"required over "+NOTE_REQUIRED_OVER:"optional")+'" value="'+esc(f.note||"")+'"></div></div>';
+
+  h += '<button class="btn" id="addBtn">Add transaction</button></div>';
   return h;
 }
 
@@ -279,27 +510,29 @@ function vHistory(){
   state.txns.forEach(function(t){
     var k=mk(t.date); if(!bm[k]) bm[k]={m:k,sp:0,in:0};
     var v=toDisp(t.amount,t.cur);
-    if(t.type==="expense") bm[k].sp+=v; else bm[k].in+=v;
+    if(t.type==="expense") bm[k].sp+=v; else if(t.type==="income") bm[k].in+=v;
   });
   var trend = Object.keys(bm).map(function(k){return bm[k];}).sort(function(a,b){return a.m.localeCompare(b.m);}).slice(-12);
   state._trend = trend;
 
-  var h = '<div class="card"><div class="ctitle">Behavior Over Months</div>';
+  var h = '<div class="card"><div class="ctitle">Behaviour over months</div>';
   h += trend.length ? '<div class="bars" id="bars"></div><div class="barleg"><span><span class="dot" style="background:#10b981"></span>Income</span><span><span class="dot" style="background:#f43f5e"></span>Spending</span></div>'
                     : '<div class="empty">Add transactions to see trends.</div>';
   h += '</div>';
 
   var sorted = state.txns.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
-  h += '<div class="card"><div class="ctitle">All Transactions ('+state.txns.length+')</div>';
-  if (!sorted.length) h += '<div class="empty">Nothing yet.</div>';
+  h += '<div class="card"><div class="ctitle">All transactions ('+state.txns.length+')</div>';
+  if (!sorted.length) h += '<div class="empty">Nothing yet. Tap Add to log something.</div>';
   else {
     h += '<div class="scroll">';
     sorted.forEach(function(t){
-      var icon = t.lump ? "\uD83D\uDCE6" : (t.type==="income" ? "\u2B06\uFE0F" : "\u2B07\uFE0F");
-      h += '<div class="tx"><div class="ic '+(t.type==="income"?"in":"out")+'">'+icon+'</div>'
-        + '<div class="mid"><div class="t">'+esc(t.cat)+(t.note?' <span>\u00B7 '+esc(t.note)+'</span>':'')+'</div>'
-        + '<div class="d">'+t.date+' \u00B7 '+t.amount.toLocaleString()+' '+t.cur+'</div></div>'
-        + '<div class="amt '+(t.type==="income"?"green":"")+'">'+(t.type==="income"?"+":"\u2013")+fmt(toDisp(t.amount,t.cur))+'</div>'
+      var icon = t.type==="income" ? "\u2B06\uFE0F" : (t.type==="transfer" ? "\uD83C\uDFE6" : "\u2B07\uFE0F");
+      var kls = t.type==="income" ? "in" : (t.type==="transfer" ? "tr" : "out");
+      var line2 = t.date + (t.type==="expense" && t.recurring ? " \u00B7 " + t.recurring : "") + " \u00B7 " + t.amount.toLocaleString() + " " + t.cur;
+      h += '<div class="tx"><div class="ic '+kls+'">'+icon+'</div>'
+        + '<div class="mid"><div class="t">'+esc(t.cat)+(t.sub?' <span>\u203A '+esc(t.sub)+'</span>':'')+(t.note?' <span>\u00B7 '+esc(t.note)+'</span>':'')+'</div>'
+        + '<div class="d">'+line2+'</div></div>'
+        + '<div class="amt '+(t.type==="income"?"green":(t.type==="transfer"?"indigo":""))+'">'+(t.type==="income"?"+":(t.type==="transfer"?"\u21C4":"\u2013"))+fmt(toDisp(t.amount,t.cur))+'</div>'
         + '<button class="del" data-del="'+t.id+'">\uD83D\uDDD1</button></div>';
     });
     h += '</div>';
@@ -322,12 +555,12 @@ function drawBars(){
 
 function vGoals(){
   var g = state.g;
-  var h = '<div class="card"><div class="ctitle">New Goal</div>'
+  var h = '<div class="card"><div class="ctitle">New goal</div>'
     + '<input id="gname" placeholder="e.g. Emergency Fund" style="margin-bottom:8px" value="'+esc(g.name||"")+'">'
     + '<div class="row"><input id="gtarget" type="number" inputmode="decimal" placeholder="Target amount" value="'+(g.target||"")+'">'
     + '<div class="seg">'+["EGP","USD"].map(function(c){return '<button class="'+(g.cur===c?"on":"")+'" data-act="gcur" data-v="'+c+'">'+c+'</button>';}).join("")+'</div></div>'
     + '<div class="row">'+["savings","investing"].map(function(k){return '<button class="chip '+(g.kind===k?"on":"")+'" style="flex:1;padding:10px;text-transform:capitalize" data-act="gkind" data-v="'+k+'">'+k+'</button>';}).join("")+'</div>'
-    + '<button class="btn" id="addGoal">Add Goal</button></div>';
+    + '<button class="btn" id="addGoal">Add goal</button></div>';
 
   if (!state.goals.length) h += '<div class="empty">No goals yet \u2014 set one above. \uD83C\uDFAF</div>';
   state.goals.forEach(function(go){
@@ -346,45 +579,57 @@ function vGoals(){
 
 function vSettings(){
   var s = state.settings, m = state.meta;
-  var h = '<div class="card"><div class="ctitle">Exchange Rate</div>'
+
+  var h = '<div class="card"><div class="ctitle">Monthly budget</div>'
+    + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Your target covers Committed + Living only. Lumpy spending is paid from the irregular fund, so it never breaks the target.</p>'
+    + '<div class="contrib" style="margin-bottom:10px"><span style="font-size:14px;font-weight:600;flex:1">Spending target</span>'
+    + '<input id="mtarget" type="number" inputmode="decimal" value="'+s.monthlyTarget+'" style="width:100px"></div>'
+    + '<div class="contrib"><span style="font-size:14px;font-weight:600;flex:1">Irregular fund / month</span>'
+    + '<input id="ifund" type="number" inputmode="decimal" value="'+s.irregularFund+'" style="width:100px"></div>'
+    + '<button class="btn" data-act="savebudget" style="margin-top:12px">Save budget</button></div>';
+
+  h += '<div class="card"><div class="ctitle">Exchange rate</div>'
     + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">How many EGP equal 1 USD. Update when the rate moves.</p>'
     + '<div class="contrib"><span style="font-size:14px;font-weight:600">1 USD =</span>'
     + '<input id="rate" type="number" inputmode="decimal" value="'+s.rate+'" style="width:90px">'
     + '<span style="font-size:14px;font-weight:600">EGP</span>'
     + '<button data-act="saverate" style="margin-left:auto;padding:9px 16px;border:none;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700">Save</button></div></div>';
 
-  h += '<div class="card"><div class="ctitle">Default Display Currency</div><div class="row" style="margin:6px 0 0">'
+  h += '<div class="card"><div class="ctitle">Default display currency</div><div class="row" style="margin:6px 0 0">'
     + ["EGP","USD"].map(function(c){return '<button class="chip '+(s.display===c?"on":"")+'" style="flex:1;padding:11px" data-act="setdisp" data-v="'+c+'">'+c+'</button>';}).join("")+'</div></div>';
 
-  // Automatic backup
-  h += '<div class="card"><div class="ctitle">Automatic Monthly Backup</div>'
+  h += '<div class="card"><div class="ctitle">Automatic monthly backup</div>'
     + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Each new month, the first time you open the app it saves a snapshot automatically (kept here, last '+MAX_SNAPS+') and reminds you to download an off-device copy \u2014 the only thing that survives losing this phone.</p>'
     + '<label class="cb" style="margin-bottom:10px"><input type="checkbox" '+(m.autoDownload?"checked":"")+' data-act="toggleauto"> Auto-download a backup file each new month</label>'
     + '<div style="font-size:12px;color:#64748b;margin-bottom:'+(state.snapshots.length?"12px":"0")+'">Last off-device backup: <b>'+mlabel(m.lastBackupMonth)+'</b></div>';
   if (state.snapshots.length){
-    h += '<div style="font-size:12px;font-weight:600;color:#64748b;margin-bottom:4px">Saved monthly snapshots</div>';
+    h += '<div style="font-size:12px;font-weight:600;color:#64748b;margin-bottom:4px">Saved snapshots</div>';
     state.snapshots.slice().reverse().forEach(function(sn){
       var idx = state.snapshots.indexOf(sn);
-      h += '<div class="snap"><span class="sl">'+snapLabel(sn)+' \u00B7 '+sn.txns.length+' txns</span>'
+      h += '<div class="snap"><span class="sl">'+snapLabel(sn)+' \u00B7 '+sn.txns.length+' txns'+(sn.premigration?' \u00B7 before recategorising':'')+'</span>'
         + '<span class="sb"><button class="rs" data-restoresnap="'+idx+'">Restore</button>'
         + '<button class="ds" data-dlsnap="'+idx+'">\u2B07\uFE0F</button></span></div>';
     });
   }
   h += '</div>';
 
-  // Manual backup / restore
-  h += '<div class="card"><div class="ctitle">Backup &amp; Restore (manual)</div>'
+  h += '<div class="card"><div class="ctitle">Backup &amp; restore (manual)</div>'
     + '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Download a full backup anytime, or restore one on any phone or computer.</p>'
     + '<button class="btn" data-act="export" style="margin-bottom:8px">\u2B07\uFE0F Download backup (.json)</button>'
     + '<button class="btn" data-act="csv" style="margin-bottom:8px;background:#0f766e">\uD83D\uDCCA Export to CSV (for Excel)</button>'
     + '<label class="btn" style="background:#475569;display:block;text-align:center;cursor:pointer;margin:0">\u2B06\uFE0F Restore from backup<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label>'
     + '</div>';
 
-  h += '<div class="card danger"><h3>Danger Zone</h3><p>Permanently delete all transactions and goals.</p>';
+  h += '<div class="card danger"><h3>Danger zone</h3><p>Permanently delete all transactions and goals.</p>';
   h += state.confirmClear
     ? '<button class="yes" data-act="clearyes">Yes, delete everything</button><button class="no" data-act="clearno">Cancel</button>'
     : '<button class="clr" data-act="clearask">Clear all data</button>';
-  h += '</div><div class="note">\uD83D\uDD12 Saved on this device \u00B7 works offline once installed.</div>';
+  h += '</div><div class="card"><div class="ctitle">Where your data lives</div>'
+    + '<p style="font-size:12px;color:#94a3b8;line-height:1.5">Everything stays in this browser on this phone. Nothing is uploaded \u2014 hosting the app on GitHub Pages publishes the <i>code</i>, never your transactions.</p>'
+    + '<p style="font-size:12px;color:#475569;line-height:1.5;margin-top:10px"><b>Add it to your Home Screen.</b> Browsers can clear the storage of an ordinary tab to reclaim space, and on iOS that can happen after a stretch of not opening it. An installed app is treated as far more durable \u2014 and it launches full-screen and works offline.</p>'
+    + '<p style="font-size:12px;color:#475569;line-height:1.5;margin-top:10px">Share \u2192 <b>Add to Home Screen</b> on iOS, or the install prompt in Chrome on Android.</p>'
+    + '<p style="font-size:12px;color:#94a3b8;line-height:1.5;margin-top:10px">Storage right now: <b style="color:'+(STORAGE_OK?"#059669":"#e11d48")+'">'+(STORAGE_OK?"saving normally":"NOT saving")+'</b></p>'
+    + '</div>';
   return h;
 }
 
@@ -398,7 +643,7 @@ document.getElementById("curToggle").addEventListener("click", function(){
 });
 document.getElementById("banner").addEventListener("click", function(e){
   var t=e.target.closest("[data-act]"); if(!t) return;
-  if (t.dataset.act==="export"){ doExport(); render(); }
+  if (t.dataset.act==="export"){ doExport(true); render(); }
   if (t.dataset.act==="bannerlater"){ state.bannerDismissed=true; renderBanner(); }
 });
 
@@ -407,33 +652,52 @@ document.getElementById("view").addEventListener("click", function(e){
   if(!t) return;
 
   if (t.id==="addBtn"){
+    syncForm();
+    var f = state.f;
     var amt=parseFloat(document.getElementById("amt").value);
-    if(!amt||amt<=0) return;
+    var note=document.getElementById("note").value.trim();
+    if(!amt||amt<=0){ toast("Enter an amount"); return; }
+    if(!f.cat){ toast("Pick a category"); return; }
+    if(f.type==="expense" && CATS[f.cat] && !f.sub){ toast("Pick a subcategory"); return; }
+    if(f.type==="expense" && !f.recurring){ toast("Say whether this repeats"); return; }
+    // Note is required only for EXPENSES over the threshold. Transfers and
+    // income are already unambiguous from their category, so demanding a note
+    // there would be friction for nothing.
+    if(f.type==="expense" && amt>NOTE_REQUIRED_OVER && !note){ toast("Add a note \u2014 any expense over "+NOTE_REQUIRED_OVER+" needs one"); return; }
+
     state.txns.unshift({ id:Date.now()+"_"+Math.random().toString(36).slice(2,6),
-      type:state.f.type, amount:amt, cur:state.f.cur, cat:state.f.cat||"Other",
-      date:document.getElementById("date").value, note:document.getElementById("note").value.trim(),
-      lump: state.f.type==="expense" && document.getElementById("lump") ? document.getElementById("lump").checked : false });
+      type:f.type, amount:amt, cur:f.cur, cat:f.cat, sub:f.sub||"",
+      date:document.getElementById("date").value, entryDate:today(),
+      note:note, recurring: f.type==="expense" ? f.recurring : "" });
     persist();
-    state.f={ type:"expense", cur:"EGP", cat:"", date:today(), lump:false };
-    state.tab="overview"; render(); return;
+    state.f={ type:"expense", cur:"EGP", cat:"", sub:"", date:today(), recurring:"" };
+    state.tab="overview"; render(); toast("Added \u2705"); return;
   }
   if (t.id==="addGoal"){
     var nm=document.getElementById("gname").value.trim(), tg=parseFloat(document.getElementById("gtarget").value);
-    if(!nm||!tg) return;
+    if(!nm||!tg){ toast("Name and target both needed"); return; }
     state.goals.push({ id:Date.now()+"", name:nm, target:tg, cur:state.g.cur, saved:0, kind:state.g.kind });
     persist(); state.g={cur:"EGP",kind:"savings"}; render(); return;
   }
 
   var act=t.dataset.act, v=t.dataset.v;
-  if (act==="ftype"){ state.f.type=v; state.f.cat=""; if(v==="income") state.f.cur="USD"; syncForm(); render(); return; }
+  if (act==="ftype"){ syncForm(); state.f.type=v; state.f.cat=""; state.f.sub=""; state.f.recurring="";
+    if(v==="income") state.f.cur="USD"; render(); return; }
   if (act==="fcur"){ syncForm(); state.f.cur=v; render(); return; }
-  if (act==="fcat"){ syncForm(); state.f.cat=v; render(); return; }
+  if (act==="fcat"){ syncForm(); state.f.cat=v; state.f.sub=""; render(); return; }
+  if (act==="fsub"){ syncForm(); state.f.sub=v; render(); return; }
+  if (act==="frec"){ syncForm(); state.f.recurring=v; render(); return; }
   if (act==="gcur"){ state.g.cur=v; syncGoal(); render(); return; }
   if (act==="gkind"){ state.g.kind=v; syncGoal(); render(); return; }
-  if (act==="saverate"){ state.settings.rate=parseFloat(document.getElementById("rate").value)||50; persist(); render(); return; }
+  if (act==="saverate"){ state.settings.rate=parseFloat(document.getElementById("rate").value)||50; persist(); render(); toast("Saved \u2705"); return; }
+  if (act==="savebudget"){
+    state.settings.monthlyTarget=parseFloat(document.getElementById("mtarget").value)||0;
+    state.settings.irregularFund=parseFloat(document.getElementById("ifund").value)||0;
+    persist(); render(); toast("Budget saved \u2705"); return;
+  }
   if (act==="setdisp"){ state.settings.display=v; persist(); render(); return; }
   if (act==="toggleauto"){ state.meta.autoDownload=!state.meta.autoDownload; persist(); render(); return; }
-  if (act==="export"){ doExport(); render(); return; }
+  if (act==="export"){ doExport(true); render(); return; }
   if (act==="csv"){ doCsv(); return; }
   if (act==="clearask"){ state.confirmClear=true; render(); return; }
   if (act==="clearno"){ state.confirmClear=false; render(); return; }
@@ -448,38 +712,62 @@ document.getElementById("view").addEventListener("click", function(e){
   }
   if (t.dataset.restoresnap!==undefined){
     var sn=state.snapshots[+t.dataset.restoresnap];
-    if(sn){ state.txns=sn.txns.slice(); state.goals=sn.goals.slice(); state.settings=Object.assign({},sn.settings); persist(); render(); toast("Restored snapshot \u2705"); }
+    if(sn){ state.txns=sn.txns.slice(); state.goals=sn.goals.slice(); state.settings=Object.assign({},sn.settings);
+      if(sn.premigration) state.meta.schema=1;
+      persist(); render(); toast("Restored snapshot \u2705"); }
     return;
   }
   if (t.dataset.dlsnap!==undefined){
     var sd=state.snapshots[+t.dataset.dlsnap];
-    if(sd){ download("my-finances-"+sd.mk+".json", JSON.stringify({app:"my-finances",version:1,exportedAt:sd.ts,txns:sd.txns,goals:sd.goals,settings:sd.settings},null,2),"application/json"); toast("Snapshot downloaded \u2705"); }
+    if(sd){ download("my-finances-"+sd.mk+".json", JSON.stringify({app:"my-finances",version:2,exportedAt:sd.ts,txns:sd.txns,goals:sd.goals,settings:sd.settings},null,2),"application/json"); toast("Snapshot downloaded \u2705"); }
     return;
   }
 });
 
-// restore from a chosen backup file
 document.getElementById("view").addEventListener("change", function(e){
   if (e.target.id==="importFile" && e.target.files[0]) doImport(e.target.files[0]);
 });
 
-function download(name, content, mime){
+// On iOS, clicking a blob link often does nothing. Prefer the share sheet,
+// which lets you save into Files / iCloud or mail it to yourself, and fall
+// back to a normal download everywhere else.
+function canShareFiles(){
+  try { return !!(navigator.canShare && navigator.share &&
+    navigator.canShare({ files:[new File(["x"],"t.txt",{type:"text/plain"})] })); }
+  catch(e){ return false; }
+}
+function download(name, content, mime, allowShare){
+  if (allowShare !== false && canShareFiles()){
+    var file = new File([content], name, { type:mime });
+    navigator.share({ files:[file], title:name })
+      .then(function(){ toast("Saved \u2705"); })
+      .catch(function(){ plainDownload(name, content, mime); });
+    return;
+  }
+  plainDownload(name, content, mime);
+}
+function plainDownload(name, content, mime){
   var blob=new Blob([content],{type:mime}), url=URL.createObjectURL(blob);
-  var a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  var a=document.createElement("a"); a.href=url; a.download=name; a.rel="noopener";
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
 }
-function doExport(){
-  var data={ app:"my-finances", version:1, exportedAt:new Date().toISOString(), txns:state.txns, goals:state.goals, settings:state.settings };
-  download("my-finances-backup-"+today()+".json", JSON.stringify(data,null,2), "application/json");
+// allowShare=false for the automatic startup backup: the share sheet needs a
+// user gesture and would just be rejected, so that path downloads directly.
+function doExport(allowShare){
+  var data={ app:"my-finances", version:2, exportedAt:new Date().toISOString(), txns:state.txns, goals:state.goals, settings:state.settings };
+  download("my-finances-backup-"+today()+".json", JSON.stringify(data,null,2), "application/json", allowShare);
   state.meta.lastBackupMonth = curMonth();
+  state.meta.lastBackupAt = new Date().toISOString();
   state.bannerDismissed = true;
   persist();
-  toast("Backup downloaded \u2705");
+  if (allowShare !== false) toast("Backup saved \u2705");
 }
 function doCsv(){
-  var rows=[["Date","Type","Category","Amount","Currency","Note","LumpSum"]];
+  var rows=[["Date","EntryDate","Type","Category","Subcategory","Bucket","Recurring","Amount","Currency","Note"]];
   state.txns.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(t){
-    rows.push([t.date,t.type,t.cat,t.amount,t.cur,t.note||"",t.lump?"yes":""]);
+    var bkt = t.type==="expense" ? bucketOf(t.cat,t.sub) : "";
+    rows.push([t.date, t.entryDate||t.date, t.type, t.cat, t.sub||"", bkt, t.recurring||"", t.amount, t.cur, t.note||""]);
   });
   var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
   download("my-finances-transactions-"+today()+".csv", csv, "text/csv");
@@ -493,7 +781,13 @@ function doImport(file){
       if (d.txns) state.txns=d.txns;
       if (d.goals) state.goals=d.goals;
       if (d.settings) state.settings=d.settings;
-      persist(); render();
+      if (state.settings.monthlyTarget===undefined) state.settings.monthlyTarget=18000;
+      if (state.settings.irregularFund===undefined) state.settings.irregularFund=8000;
+      // an old backup needs recategorising again
+      if (!d.version || d.version < 2) state.meta.schema = 1;
+      persist();
+      migrate();
+      render();
       toast("Restored "+(d.txns?d.txns.length:0)+" transactions \u2705");
     }catch(err){ toast("Couldn't read that file \u274C"); }
   };
@@ -502,25 +796,43 @@ function doImport(file){
 function toast(msg){
   var d=document.createElement("div");
   d.textContent=msg;
-  d.style.cssText="position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;z-index:99;box-shadow:0 6px 16px rgba(0,0,0,.25)";
+  d.style.cssText="position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;z-index:99;box-shadow:0 6px 16px rgba(0,0,0,.25);max-width:88%;text-align:center";
   document.body.appendChild(d);
   setTimeout(function(){ d.remove(); }, 2500);
 }
 
-// keep typed values when re-rendering the add/goal forms
 function syncForm(){
-  var a=document.getElementById("amt"), n=document.getElementById("note"), d=document.getElementById("date"), l=document.getElementById("lump");
-  if(a) state.f.amount=a.value; if(n) state.f.note=n.value; if(d) state.f.date=d.value||today(); if(l) state.f.lump=l.checked;
+  var a=document.getElementById("amt"), n=document.getElementById("note"), d=document.getElementById("date");
+  if(a) state.f.amount=a.value; if(n) state.f.note=n.value; if(d) state.f.date=d.value||today();
 }
 function syncGoal(){
   var nm=document.getElementById("gname"), tg=document.getElementById("gtarget");
   if(nm) state.g.name=nm.value; if(tg) state.g.target=tg.value;
 }
 
-// ---- startup: automatic monthly snapshot + optional auto-download ----
+// ---- startup ----
+migrate();
 snapshotIfDue();
+// Try the automatic monthly backup without a share sheet (no user gesture here).
+// Where the browser blocks an unprompted download, the reminder banner is the
+// fallback and needs one tap.
 if (state.meta.autoDownload && backupDue()){
-  try { doExport(); } catch(e){ /* if blocked, the banner below will prompt */ }
+  try { doExport(false); } catch(e){ /* banner is the fallback */ }
 }
 render();
+
+// ---- offline support (service worker lives beside this file on GitHub Pages) ----
+if ("serviceWorker" in navigator && location.protocol === "https:"){
+  navigator.serviceWorker.register("sw.js").then(function(reg){
+    reg.addEventListener("updatefound", function(){
+      var nw = reg.installing;
+      if(!nw) return;
+      nw.addEventListener("statechange", function(){
+        if (nw.state === "installed" && navigator.serviceWorker.controller){
+          toast("Update ready \u2014 reopen the app");
+        }
+      });
+    });
+  }).catch(function(){ /* offline mode simply unavailable */ });
+}
 </script>
